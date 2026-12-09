@@ -323,7 +323,7 @@ const setT=v=>{tar=v;ch.querySelectorAll('button').forEach(b=>b.setAttribute('ar
 T.forEach(v=>{const b=document.createElement('button');b.type='button';b.dataset.v=v;b.textContent=v;b.onclick=()=>setT(v);ch.append(b)});setT('VIP');
 document.querySelectorAll('.t button[data-t]').forEach(b=>b.onclick=()=>{setT(b.dataset.t);document.getElementById('apply').scrollIntoView({behavior:'smooth'});setTimeout(()=>document.getElementById('fn').focus({preventScroll:true}),700)});
 const fm=document.getElementById('fm'),ok=document.getElementById('ok'),msg=document.getElementById('msg');
-const LEAD='https://anna-leads.nikitavolodin891.workers.dev/';let busy=false;
+const LEAD='https://anna-leads.annavolodina.workers.dev/';let busy=false;
 fm.addEventListener('submit',async e=>{e.preventDefault();if(busy)return;const n=document.getElementById('fn'),c=document.getElementById('fc');if(!n.value.trim()){n.focus();return}if(!c.value.trim()){c.focus();return}
 const w=document.getElementById('fw').value.trim();msg.textContent=`Заявка на курс «Фізика бажань»\nІм’я: ${n.value.trim()}\nКонтакт: ${c.value.trim()}\nТариф: ${tar}`+(w?`\nМоє бажання: ${w}`:'');const sb=fm.querySelector('button[type=submit]'),st=sb.textContent;busy=true;sb.disabled=true;sb.textContent='Надсилаємо…';
 let sentOk=false;try{const ac=new AbortController();const tm=setTimeout(()=>ac.abort(),9000);const r=await fetch(LEAD,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:n.value.trim(),contact:c.value.trim(),interest:'Фізика бажань — '+tar,message:w||'',page:location.href}),signal:ac.signal});clearTimeout(tm);sentOk=r.ok}catch(_){}
