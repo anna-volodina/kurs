@@ -318,7 +318,7 @@ const rl=document.getElementById('rl');R.forEach(([k,b,l])=>{const c=document.cr
 const lb=document.getElementById('lbx'),li=document.getElementById('lbi');rl.addEventListener('click',e=>{const im=e.target.closest('.rc')?.querySelector('img');if(im){li.src=im.src;lb.hidden=false}});
 const cl=()=>lb.hidden=true;document.getElementById('lbc').onclick=cl;lb.onclick=e=>{if(e.target===lb)cl()};addEventListener('keydown',e=>{if(e.key==='Escape')cl()});
 // заявка
-const T=['Standard','Gold','VIP','Індивідуально'];let tar='VIP';const ch=document.getElementById('ch');
+const T=['Standard','Gold','VIP','Індивідуально','Допоможіть обрати'];let tar='VIP';const ch=document.getElementById('ch');
 const setT=v=>{tar=v;ch.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v))};
 T.forEach(v=>{const b=document.createElement('button');b.type='button';b.dataset.v=v;b.textContent=v;b.onclick=()=>setT(v);ch.append(b)});setT('VIP');
 document.querySelectorAll('.t button[data-t]').forEach(b=>b.onclick=()=>{setT(b.dataset.t);document.getElementById('apply').scrollIntoView({behavior:'smooth'});setTimeout(()=>document.getElementById('fn').focus({preventScroll:true}),700)});
