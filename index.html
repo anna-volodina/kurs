@@ -263,8 +263,10 @@ footer{padding:30px 18px 50px;text-align:center;color:#5b6368;font-size:14px}foo
 </form>
 <div class="fm ok" id="sent" hidden>
 <p class="k">Заявку надіслано ✓</p><h3>Дякуємо!</h3>
-<p>Анна отримала твою заявку й особисто напише тобі найближчим часом.</p>
-<a class="btn" href="https://t.me/Lakshmi_odessa" target="_blank" rel="noopener">Написати Анні в Telegram</a>
+<p>Анна отримала твою заявку. Чекай на відповідь протягом дня — вона напише тобі особисто.</p>
+<p>А поки приєднуйся до нашої групи практик і медитацій «Утро Лакшмі».</p>
+<a class="btn" id="grp" href="https://t.me/+TrTnKM1A9hAxMDIy" target="_blank" rel="noopener">Перейти в групу практик</a>
+<p class="fn" id="grpt">Перехід автоматично через <b id="cd">7</b> с…</p>
 </div>
 <div class="fm ok" id="ok" hidden>
 <p class="k">Майже готово</p><h3>Надішли заявку Анні</h3>
@@ -327,7 +329,8 @@ const LEAD='https://anna-leads.annavolodina.workers.dev/';let busy=false;
 fm.addEventListener('submit',async e=>{e.preventDefault();if(busy)return;const n=document.getElementById('fn'),c=document.getElementById('fc');if(!n.value.trim()){n.focus();return}if(!c.value.trim()){c.focus();return}
 const w=document.getElementById('fw').value.trim();msg.textContent=`Заявка на курс «Фізика бажань»\nІм’я: ${n.value.trim()}\nКонтакт: ${c.value.trim()}\nТариф: ${tar}`+(w?`\nМоє бажання: ${w}`:'');const sb=fm.querySelector('button[type=submit]'),st=sb.textContent;busy=true;sb.disabled=true;sb.textContent='Надсилаємо…';
 let sentOk=false;try{const ac=new AbortController();const tm=setTimeout(()=>ac.abort(),9000);const r=await fetch(LEAD,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:n.value.trim(),contact:c.value.trim(),interest:'Фізика бажань — '+tar,message:w||'',page:location.href}),signal:ac.signal});clearTimeout(tm);sentOk=r.ok}catch(_){}
-busy=false;sb.disabled=false;sb.textContent=st;fm.hidden=true;const box=sentOk?document.getElementById('sent'):ok;box.hidden=false;box.classList.add('in');box.scrollIntoView({behavior:'smooth',block:'center'})});
+busy=false;sb.disabled=false;sb.textContent=st;fm.hidden=true;const box=sentOk?document.getElementById('sent'):ok;box.hidden=false;box.classList.add('in');box.scrollIntoView({behavior:'smooth',block:'center'});
+if(sentOk){let k=7;const cd=document.getElementById('cd');const it=setInterval(()=>{k--;cd.textContent=k;if(k<=0){clearInterval(it);document.getElementById('grpt').textContent='Якщо група не відкрилась — натисни кнопку вище.';location.href='https://t.me/+TrTnKM1A9hAxMDIy'}},1000);document.getElementById('grp').addEventListener('click',()=>{clearInterval(it);document.getElementById('grpt').textContent=''})}});
 document.getElementById('send').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(msg.textContent);document.getElementById('cpd').textContent='Скопійовано ✓ Встав текст у чат з Анною.'}catch(_){}});
 // поява
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
