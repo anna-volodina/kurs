@@ -261,6 +261,11 @@ footer{padding:30px 18px 50px;text-align:center;color:#5b6368;font-size:14px}foo
 <button class="btn" type="submit">Залишити заявку</button>
 <p class="fn">Анна відповість особисто й підкаже дату старту.</p>
 </form>
+<div class="fm ok" id="sent" hidden>
+<p class="k">Заявку надіслано ✓</p><h3>Дякуємо!</h3>
+<p>Анна отримала твою заявку й особисто напише тобі найближчим часом.</p>
+<a class="btn" href="https://t.me/Lakshmi_odessa" target="_blank" rel="noopener">Написати Анні в Telegram</a>
+</div>
 <div class="fm ok" id="ok" hidden>
 <p class="k">Майже готово</p><h3>Надішли заявку Анні</h3>
 <pre id="msg"></pre>
@@ -318,8 +323,11 @@ const setT=v=>{tar=v;ch.querySelectorAll('button').forEach(b=>b.setAttribute('ar
 T.forEach(v=>{const b=document.createElement('button');b.type='button';b.dataset.v=v;b.textContent=v;b.onclick=()=>setT(v);ch.append(b)});setT('VIP');
 document.querySelectorAll('.t button[data-t]').forEach(b=>b.onclick=()=>{setT(b.dataset.t);document.getElementById('apply').scrollIntoView({behavior:'smooth'});setTimeout(()=>document.getElementById('fn').focus({preventScroll:true}),700)});
 const fm=document.getElementById('fm'),ok=document.getElementById('ok'),msg=document.getElementById('msg');
-fm.addEventListener('submit',e=>{e.preventDefault();const n=document.getElementById('fn'),c=document.getElementById('fc');if(!n.value.trim()){n.focus();return}if(!c.value.trim()){c.focus();return}
-const w=document.getElementById('fw').value.trim();msg.textContent=`Заявка на курс «Фізика бажань»\nІм’я: ${n.value.trim()}\nКонтакт: ${c.value.trim()}\nТариф: ${tar}`+(w?`\nМоє бажання: ${w}`:'');fm.hidden=true;ok.hidden=false;ok.classList.add('in')});
+const LEAD='https://anna-leads.nikitavolodin891.workers.dev/';let busy=false;
+fm.addEventListener('submit',async e=>{e.preventDefault();if(busy)return;const n=document.getElementById('fn'),c=document.getElementById('fc');if(!n.value.trim()){n.focus();return}if(!c.value.trim()){c.focus();return}
+const w=document.getElementById('fw').value.trim();msg.textContent=`Заявка на курс «Фізика бажань»\nІм’я: ${n.value.trim()}\nКонтакт: ${c.value.trim()}\nТариф: ${tar}`+(w?`\nМоє бажання: ${w}`:'');const sb=fm.querySelector('button[type=submit]'),st=sb.textContent;busy=true;sb.disabled=true;sb.textContent='Надсилаємо…';
+let sentOk=false;try{const ac=new AbortController();const tm=setTimeout(()=>ac.abort(),9000);const r=await fetch(LEAD,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:n.value.trim(),contact:c.value.trim(),interest:'Фізика бажань — '+tar,message:w||'',page:location.href}),signal:ac.signal});clearTimeout(tm);sentOk=r.ok}catch(_){}
+busy=false;sb.disabled=false;sb.textContent=st;fm.hidden=true;const box=sentOk?document.getElementById('sent'):ok;box.hidden=false;box.classList.add('in');box.scrollIntoView({behavior:'smooth',block:'center'})});
 document.getElementById('send').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(msg.textContent);document.getElementById('cpd').textContent='Скопійовано ✓ Встав текст у чат з Анною.'}catch(_){}});
 // поява
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
